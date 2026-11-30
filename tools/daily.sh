@@ -8,6 +8,7 @@ g,h,d=sys.argv[1:]
 x=json.load(open(g)); x=x.get('content',x)
 names={'as':'as','수거완료':'sugo','출고예정':'ship','유상AS입금대기':'pay','보류':'hold','처리완료':'done'}
 for s in x['sheets']:
+    if s['properties']['title'] not in names: continue
     rows=[[c.get('formattedValue','') for c in r.get('values',[])] for b in s.get('data',[]) for r in b.get('rowData',[])]
     json.dump({'values':rows},open(f"{d}/{names[s['properties']['title']]}.json",'w'),ensure_ascii=False)
 v=json.load(open(h))['values']

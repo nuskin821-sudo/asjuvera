@@ -7,7 +7,7 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'apps-script', 'Code.gs')
 const stub = { SpreadsheetApp: {}, Session: {}, LockService: {}, HtmlService: {}, Utilities: { formatDate: () => '' } };
 const G = new Function(...Object.keys(stub), src + ';return {date_,CUTOFF};')(...Object.values(stub));
 const Q = 16, IDRE = /^AS-\d{6}-[0-9A-Z]{4}[A-Z]?$/;
-const RANK = { '보류': 0, 'as': 1, '수거완료': 2, '유상AS입금대기': 3, '출고예정': 4, '처리완료': 5 };
+const RANK = { '보류': 0, 'as': 1, '수거완료': 2, '유상AS입금대기': 3, '출고예정': 4, '처리완료': 5, '반품완료건': 6 }; // 반품완료건: 직원이 반품 끝난 줄을 옮겨 두는 탭(11/30부터 같이 읽음)
 // tabs: [{name, start, rows}] → {recs:[{tab,row,r,recv,name,product,qid,id}], dupes:[{id,keep:{tab,row},drop:[{tab,row}]}]}
 function scan(tabs) {
   const all = [];

@@ -6,10 +6,13 @@ MODE=$1; G=$2; DB=${3:-}; SINCE=${4:-"2026-11-25 00:00"}; T=$(cd "$(dirname "$0"
 python3 -I - "$G" "$W" <<'P'
 import json,sys
 g,w=sys.argv[1:]; x=json.load(open(g)); x=x.get('content',x)
-names={'as':'as','수거완료':'sugo','출고예정':'ship','유상AS입금대기':'pay','보류':'hold','처리완료':'done'}
+names={'as':'as','수거완료':'sugo','출고예정':'ship','유상AS입금대기':'pay','보류':'hold','처리완료':'done','반품완료건':'ret'}
 info={}
+import os
+if os.path.exists(f"{w}/ret.json"): os.remove(f"{w}/ret.json")  # 이번에 안 읽었으면 예전 것을 쓰지 않는다
 for s in x['sheets']:
     t=s['properties']['title']
+    if t not in names: continue
     rows=[[c.get('formattedValue','') for c in r.get('values',[])] for b in s.get('data',[]) for r in b.get('rowData',[])]
     json.dump({'values':rows},open(f"{w}/{names[t]}.json",'w'),ensure_ascii=False)
     gp=s['properties'].get('gridProperties',{})
@@ -18,6 +21,7 @@ json.dump(info,open(f"{w}/info.json",'w'),ensure_ascii=False)
 print(json.dumps(info,ensure_ascii=False))
 P
 TABS=("as=$W/as.json" "수거완료=$W/sugo.json" "출고예정=$W/ship.json" "유상AS입금대기=$W/pay.json" "보류=$W/hold.json" "처리완료=$W/done.json:1000")
+[ -f "$W/ret.json" ] && TABS+=("반품완료건=$W/ret.json:${RET_START:-600}")  # 반품완료건!A600:Q999 를 같이 읽었을 때
 if [ "$MODE" = plan ]; then
   node "$T/sync.js" plan "$DB" "$S/state.json" "$SINCE" "${TABS[@]}" > "$S/plan.json"
   python3 -I - "$S/plan.json" "$S" <<'P'

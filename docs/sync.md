@@ -26,7 +26,7 @@
 2. 밀린 것 있는지: `node tools/sync.js pending /home/user/as-data/dbNOW/cases /home/user/as-data/sync/state.json "2026-11-25 00:00"`
    - `pending` 0이고 `oldStyleIds`가 비었으면 **여기서 끝**(시트를 읽지 않는다).
    - `oldStyleIds`(AS-yymmdd-NN 꼴)가 있으면 옛 화면에서 저장된 것 → `tools/dbfix.js`로 새 번호로 옮긴다(목록 출력의 version을 if_version으로).
-3. 시트 읽기(값만, 파일로 저장됨): `get_spreadsheet` includeGridData, ranges `as!A1:Q200`, `수거완료!A1:Q400`, `출고예정!A1:Q200`, `유상AS입금대기!A1:Q300`, `보류!A1:Q2070`, `처리완료!A1000:Q1700`, fields `sheets.properties.title`, `sheets.properties.sheetId`, `sheets.properties.gridProperties`, `sheets.data.rowData.values.formattedValue`.
+3. 시트 읽기(값만, 파일로 저장됨): `get_spreadsheet` includeGridData, ranges `as!A1:Q200`, `수거완료!A1:Q400`, `출고예정!A1:Q200`, `유상AS입금대기!A1:Q300`, `보류!A1:Q2070`, `처리완료!A1000:Q1700`, `반품완료건!A600:Q999`(11/30 추가 — 직원이 반품 끝난 줄을 이 탭으로 옮긴다. 줄 번호는 600부터), fields `sheets.properties.title`, `sheets.properties.sheetId`, `sheets.properties.gridProperties`, `sheets.data.rowData.values.formattedValue`.
 4. 계획: `tools/syncplan.sh plan <3의 파일> /home/user/as-data/dbNOW/cases` → 줄마다 `탭!P행`과 P값, '번호 붙이기' 범위가 나온다(값은 `/home/user/as-data/sync/qfill.json`).
 5. 쓰기 직전 확인: 메모를 쓸 줄의 `C:F`를 `get_values`로 읽어 이름·제품이 계획과 같은지 본다. 다르면 3부터 다시.
 6. 쓰기
