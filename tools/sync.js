@@ -49,7 +49,7 @@ if (mode === 'pending') {
     const e = { id: c.id, tab: rec.tab, row: rec.row, by, sig: sig(rec), add: notes, p: [old, ...notes].filter(Boolean).join('\n'), keys: ev.map(x => keyOf(c.id, x)) };
     const sh = ev.find(x => /^출고 완료/.test(x.x));
     if (sh && c.outTrack) { if (!String(rec.r[M] || '').trim()) e.setM = sheetDate(sh.t); if (!String(rec.r[N] || '').trim()) e.setN = String(c.outTrack); }
-    if (rec.tab === 'as' && ev.some(x => /^(수거 완료 확인|창고 도착 확인)/.test(x.x))) { e.move = '수거완료'; e.moveTo = nextMove++; }
+    if (rec.tab === 'as' && ev.some(x => /^창고 도착 확인/.test(x.x))) { e.move = '수거완료'; e.moveTo = nextMove++; }
     if (rec.qid !== c.id && by === '번호') e.setQ = c.id;
     if (!e.add.length && !e.setM && !e.setN && !e.move) e.nothing = true;
     touched.add(rec.tab + '|' + rec.row); plan.push(e);
